@@ -19,9 +19,14 @@ AddType application/manifest+json .webmanifest
 
 # /api/kursy.php — dzienne kursy NBP (PHP), ustawienia w /api/.htaccess
 
-# 301: www.e-offroad.com -> https://e-offroad.com (tylko host; bez warunku HTTPS, bo przed Apache stoi proxy)
+# 301: www.e-offroad.com -> https://e-offroad.com (tylko host)
+# Tymczasowa diagnostyka HTTPS (nagłówki X-Debug-* tylko na HTML) — usunąć po pomiarze
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^ - [E=DBG_HTTPS:%{HTTPS}]
+  RewriteRule ^ - [E=DBG_PORT:%{SERVER_PORT}]
+  RewriteRule ^ - [E=DBG_XFP:%{HTTP:X-Forwarded-Proto}]
+  RewriteRule ^ - [E=DBG_ENVHTTPS:%{ENV:HTTPS}]
   RewriteCond %{HTTP_HOST} ^www\.e-offroad\.com$ [NC]
   RewriteRule ^ https://e-offroad.com%{REQUEST_URI} [L,R=301]
 </IfModule>
@@ -53,5 +58,9 @@ AddType application/manifest+json .webmanifest
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache"
+    Header set X-Debug-HTTPS "%{DBG_HTTPS}e"
+    Header set X-Debug-Port "%{DBG_PORT}e"
+    Header set X-Debug-XFP "%{DBG_XFP}e"
+    Header set X-Debug-EnvHTTPS "%{DBG_ENVHTTPS}e"
   </FilesMatch>
 </IfModule>
