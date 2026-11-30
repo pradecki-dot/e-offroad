@@ -1,6 +1,8 @@
 // e-offroad.com — menu mobilne, podmenu (dotyk/klawiatura) i akordeon FAQ (bez bibliotek)
 (function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
-if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
+if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+// zamknij menu mobilne po kliknięciu dowolnego linku (także kotwicy #kontakt)
+m.addEventListener('click',function(ev){if(ev.target.closest('a')&&m.classList.contains('open')){m.classList.remove('open');b.setAttribute('aria-expanded','false');closeAll()}});}
 var subs=document.querySelectorAll('.has-sub');
 function closeAll(x){subs.forEach(function(li){if(li!==x){li.classList.remove('open');li.querySelector('.sub-btn').setAttribute('aria-expanded','false')}})}
 subs.forEach(function(li){var t=li.querySelector('.sub-btn');t.addEventListener('click',function(ev){ev.stopPropagation();

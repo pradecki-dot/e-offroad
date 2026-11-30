@@ -149,3 +149,5 @@ html.lb-on{overflow:hidden}
 @media(max-width:640px){.co-grid{grid-template-columns:1fr}}
 @media print{header,footer,nav,.co-actions,#co-print,.toast{display:none!important}}
 #cart-root [hidden]{display:none!important}
+/* menu główne w jednym wierszu obok logo przy 960–1119 px (EN/FR z zakładką Kontakt) */
+@media(min-width:960px) and (max-width:1119.98px){.lvl1{gap:2px}.menu a{padding:8px 6px;font-size:.9rem}.has-sub .sub-btn{width:22px}}
