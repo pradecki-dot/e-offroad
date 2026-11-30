@@ -19,7 +19,14 @@ AddType application/manifest+json .webmanifest
 
 # /api/kursy.php — dzienne kursy NBP (PHP), ustawienia w /api/.htaccess
 
-# Wymuszenie HTTPS i domeny bez www (odkomentuj po podpięciu SSL)
+# 301: www.e-offroad.com -> https://e-offroad.com (tylko host; bez warunku HTTPS, bo przed Apache stoi proxy)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.e-offroad\.com$ [NC]
+  RewriteRule ^ https://e-offroad.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Wymuszenie HTTPS (pełny wariant, nadal wyłączony — wymaga sprawdzenia za proxy)
 # RewriteEngine On
 # RewriteCond %{HTTPS} off [OR]
 # RewriteCond %{HTTP_HOST} ^www\. [NC]
